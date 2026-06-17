@@ -1,0 +1,26 @@
+.container{
+    max-width:600px;
+    margin:40px auto;
+    padding:30px;
+    border-radius:15px;
+    background:#fff;
+    box-shadow:0 0 15px rgba(0,0,0,.1);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:25px;
+    color:#0d6efd;
+}
+
+.card{
+    margin-top:20px;
+}
+
+.btn{
+    min-width:120px;
+}
+
+body{
+    background:#f5f7fb;
+}

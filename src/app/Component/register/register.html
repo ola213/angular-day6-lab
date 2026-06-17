@@ -1,0 +1,307 @@
+<div class="container mt-4">
+
+  <h2>User Registration</h2>
+
+  <form [formGroup]="registerForm" (ngSubmit)="register()">
+
+    <!-- Full Name -->
+    <div class="mb-3">
+      <label class="form-label">Full Name</label>
+<input
+type="text"
+formControlName="fullName"
+class="form-control"
+
+[ngClass]="{
+'is-valid':
+registerForm.get('fullName')?.valid &&
+registerForm.get('fullName')?.touched,
+
+'is-invalid':
+registerForm.get('fullName')?.invalid &&
+registerForm.get('fullName')?.touched
+}">
+      @if(registerForm.get('fullName')?.touched &&
+          registerForm.get('fullName')?.errors?.['required']){
+
+<div class="invalid-feedback">
+              Full Name is required
+        </div>
+      }
+
+      @if(registerForm.get('fullName')?.touched &&
+          registerForm.get('fullName')?.errors?.['minlength']){
+
+<div class="invalid-feedback">
+              Minimum length is 5 characters
+        </div>
+      }
+    </div>
+
+    <!-- Email -->
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+
+     <input
+  type="email"
+  formControlName="email"
+  class="form-control"
+  [ngClass]="{
+    'is-valid':
+      registerForm.get('email')?.valid &&
+      registerForm.get('email')?.touched,
+
+    'is-invalid':
+      registerForm.get('email')?.invalid &&
+      registerForm.get('email')?.touched
+  }">
+
+      @if(registerForm.get('email')?.touched &&
+          registerForm.get('email')?.errors?.['required']){
+
+        <div class="invalid-feedback">
+          Email is required
+        </div>
+      }
+
+      @if(registerForm.get('email')?.touched &&
+          registerForm.get('email')?.errors?.['email']){
+
+        <div class="invalid-feedback">
+          Invalid Email
+        </div>
+      }
+    </div>
+
+    <!-- Mobile Numbers -->
+
+<div class="mb-3">
+
+  <label class="form-label">
+    Mobile Numbers
+  </label>
+
+  <div formArrayName="mobiles">
+
+    @for(
+      mobile of mobiles.controls;
+      track $index
+    ){
+
+      <div class="d-flex gap-2 mb-2">
+
+       <input
+  type="text"
+  class="form-control"
+  [formControlName]="$index"
+  placeholder="Enter Mobile Number"
+  [ngClass]="{
+    'is-valid':
+      mobiles.at($index).valid &&
+      mobiles.at($index).touched,
+
+    'is-invalid':
+      mobiles.at($index).invalid &&
+      mobiles.at($index).touched
+  }">
+
+        @if($index > 0){
+
+          <button
+            type="button"
+            class="btn btn-danger"
+            (click)="removeMobile($index)">
+
+            Remove
+
+          </button>
+
+        }
+
+      </div>
+
+    }
+
+  </div>
+
+  <button
+    type="button"
+    class="btn btn-primary mt-2"
+    (click)="addMobile()">
+
+    Add Another Mobile
+
+  </button>
+
+</div>
+<!-- Password -->
+
+<div class="mb-3">
+
+  <label class="form-label">
+    Password
+  </label>
+
+  <input
+  type="password"
+  class="form-control"
+  formControlName="password"
+  [ngClass]="{
+    'is-valid':
+      registerForm.get('password')?.valid &&
+      registerForm.get('password')?.touched,
+
+    'is-invalid':
+      registerForm.get('password')?.invalid &&
+      registerForm.get('password')?.touched
+  }">
+
+  @if(
+    registerForm.get('password')?.touched &&
+    registerForm.get('password')?.errors?.['required']
+  ){
+
+    <div class="invalid-feedback">
+      Password is required
+    </div>
+
+  }
+
+  @if(
+    registerForm.get('password')?.touched &&
+    registerForm.get('password')?.errors?.['minlength']
+  ){
+
+    <div class="invalid-feedback">
+      Password must be at least 6 characters
+    </div>
+
+  }
+
+</div>
+
+<!-- Confirm Password -->
+
+<div class="mb-3">
+
+  <label class="form-label">
+    Confirm Password
+  </label>
+
+ <input
+  type="password"
+  class="form-control"
+  formControlName="confirmPassword"
+  [ngClass]="{
+    'is-valid':
+      registerForm.get('confirmPassword')?.valid &&
+      !registerForm.errors?.['passwordMismatch'] &&
+      registerForm.get('confirmPassword')?.touched,
+
+    'is-invalid':
+      (
+        registerForm.get('confirmPassword')?.invalid ||
+        registerForm.errors?.['passwordMismatch']
+      ) &&
+      registerForm.get('confirmPassword')?.touched
+  }">
+
+  @if(
+    registerForm.get('confirmPassword')?.touched &&
+    registerForm.get('confirmPassword')?.errors?.['required']
+  ){
+
+    <div class="invalid-feedback">
+      Confirm Password is required
+    </div>
+
+  }
+
+  @if(
+    registerForm.errors?.['passwordMismatch'] &&
+    registerForm.get('confirmPassword')?.touched
+  ){
+
+    <div class="invalid-feedback">
+      Passwords do not match
+    </div>
+
+  }
+
+</div>
+
+<div class="d-flex gap-2">
+
+  <button
+    type="submit"
+    class="btn btn-success">
+
+    Register
+
+  </button>
+
+  <button
+    type="button"
+    class="btn btn-secondary"
+    (click)="resetForm()">
+
+    Reset
+
+  </button>
+
+</div>
+
+</form>
+
+@if(submittedData){
+
+<div class="card mt-4">
+
+  <div class="card-header">
+    Registered User
+  </div>
+
+  <div class="card-body">
+
+    <p>
+      <strong>Full Name:</strong>
+      {{submittedData.fullName}}
+    </p>
+
+    <p>
+      <strong>Email:</strong>
+      {{submittedData.email}}
+    </p>
+
+    <p>
+      <strong>Mobiles:</strong>
+    </p>
+
+    <ul>
+
+      @for(
+      mobile of submittedData.mobiles;
+      track $index
+      ){
+
+      <li>{{mobile}}</li>
+
+      }
+
+    </ul>
+
+  </div>
+
+</div>
+
+}
+
+<div class="text-center mt-3">
+
+  Already have an account?
+
+  <a routerLink="/login">
+    Login Here
+  </a>
+
+</div>
