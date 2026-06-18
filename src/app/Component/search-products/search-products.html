@@ -1,0 +1,33 @@
+<div class="container mt-4">
+  <h2 class="mb-4">Search Products</h2>
+
+  <div class="input-group mb-4">
+    <input type="text" class="form-control" placeholder="Search for products (e.g., phone)..." [(ngModel)]="keyword" (keyup.enter)="search()">
+    <button class="btn btn-primary" type="button" (click)="search()" [disabled]="isSearching">
+      @if (isSearching) {
+        Searching...
+      } @else {
+        Search
+      }
+    </button>
+  </div>
+
+  <div class="row">
+    @for (product of products; track product.id) {
+      <div class="col-md-4 mb-4">
+        <div class="card h-100">
+          <img [src]="product.thumbnail" class="card-img-top" [alt]="product.title">
+          <div class="card-body">
+            <h5 class="card-title">{{ product.title }}</h5>
+            <p class="card-text text-truncate">{{ product.description }}</p>
+            <h6 class="text-primary">$ {{ product.price }}</h6>
+          </div>
+        </div>
+      </div>
+    } @empty {
+      <div class="col-12" *ngIf="!isSearching && keyword && products.length === 0">
+        <div class="alert alert-warning">No products found for "{{ keyword }}".</div>
+      </div>
+    }
+  </div>
+</div>
